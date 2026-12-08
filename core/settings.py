@@ -28,7 +28,12 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'fallback-dev-key')
 
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("ALLOWED_HOSTS", ".onrender.com").split(",")
+    if host.strip()
+]
+
 
 
 # Application definition
